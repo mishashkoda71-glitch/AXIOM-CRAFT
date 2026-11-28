@@ -1,6 +1,10 @@
 package com.movtery.zalithlauncher.axiom.visuals
 
 import java.io.File
+import java.nio.file.AtomicMoveNotSupportedException
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption.ATOMIC_MOVE
+import java.nio.file.StandardCopyOption.REPLACE_EXISTING
 
 /**
  * Small file-backed profile store. The caller supplies an app-private directory.
@@ -17,8 +21,11 @@ class AxiomVisualProfileStore(private val directory: File) {
         val temporary = File(directory, ".${profile.name}.json.tmp")
         try {
             temporary.writeText(AxiomVisualProfileCodec.encode(profile), Charsets.UTF_8)
-            if (target.exists() && !target.delete()) error("Could not replace existing profile")
-            if (!temporary.renameTo(target)) error("Could not finalize AXIOM VISUALS profile")
+            try {
+                Files.move(temporary.toPath(), target.toPath(), REPLACE_EXISTING, ATOMIC_MOVE)
+            } catch (_: AtomicMoveNotSupportedException) {
+                Files.move(temporary.toPath(), target.toPath(), REPLACE_EXISTING)
+            }
         } finally {
             if (temporary.exists()) temporary.delete()
         }
