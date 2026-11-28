@@ -35,9 +35,22 @@ public final class AxiomVisualsScreen extends Screen {
         ).dimensions(centerX - 110, centerY + 2, 220, 20).build());
 
         this.addDrawableChild(ButtonWidget.builder(
+                fpsLabel(config),
+                button -> {
+                    config.showFps = !config.showFps;
+                    config.save();
+                    button.setMessage(fpsLabel(config));
+                }
+        ).dimensions(centerX - 110, centerY + 30, 220, 20).build());
+
+        this.addDrawableChild(ButtonWidget.builder(
                 Text.translatable("gui.axiom_visuals.close"),
                 button -> this.close()
-        ).dimensions(centerX - 110, centerY + 30, 220, 20).build());
+        ).dimensions(centerX - 110, centerY + 56, 220, 20).build());
+    }
+
+    private static Text fpsLabel(AxiomVisualsConfig config) {
+        return Text.translatable("text.axiom_visuals.show_fps", Text.translatable(config.showFps ? "options.on" : "options.off"));
     }
 
     private static Text crosshairLabel(AxiomVisualsConfig config) {
