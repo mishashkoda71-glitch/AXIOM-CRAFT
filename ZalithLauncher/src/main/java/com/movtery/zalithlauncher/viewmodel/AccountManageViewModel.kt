@@ -735,7 +735,7 @@ class AccountManageViewModel @AssistedInject constructor(
         viewModelScope.launch(Dispatchers.IO) {
             account.username = newUserName
             account.profileId = getLocalUUIDWithSkinModel(newUserName, account.skinModelType)
-            AccountsManager.suspendSaveAccount(account)
+            AccountsManager.suspendUpdateAccount(account)
         }
     }
 
