@@ -1,11 +1,14 @@
 package com.movtery.zalithlauncher.axiom.visuals
 
+import kotlinx.serialization.Serializable
+
 /**
  * Game-independent AXIOM VISUALS profile model.
  *
  * This is a configuration contract only. It is not yet connected to Fabric,
  * Minecraft rendering, persistence, or launcher UI.
  */
+@Serializable
 data class AxiomVisualProfile(
     val schemaVersion: Int = CURRENT_SCHEMA_VERSION,
     val name: String = "Default",
@@ -35,6 +38,7 @@ data class AxiomVisualProfile(
     }
 }
 
+@Serializable
 data class HandPresentation(
     val enabled: Boolean = true,
     val scale: Float = 1f,
@@ -44,8 +48,10 @@ data class HandPresentation(
     val side: HandSide = HandSide.RIGHT
 )
 
+@Serializable
 enum class HandSide { LEFT, RIGHT }
 
+@Serializable
 data class CrosshairPresentation(
     val enabled: Boolean = false,
     val style: CrosshairStyle = CrosshairStyle.PLUS,
@@ -56,8 +62,10 @@ data class CrosshairPresentation(
     val outline: Boolean = true
 )
 
+@Serializable
 enum class CrosshairStyle { PLUS, DOT, CIRCLE, T_SHAPE }
 
+@Serializable
 data class HudPresentation(
     val enabled: Boolean = true,
     /** Normalized screen coordinates, independent of device resolution. */
