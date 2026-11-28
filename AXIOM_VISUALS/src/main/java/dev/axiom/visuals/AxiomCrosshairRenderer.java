@@ -3,7 +3,6 @@ package dev.axiom.visuals;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.resources.Identifier;
 
 /** Replaces the vanilla crosshair only while the AXIOM custom crosshair is enabled. */
 public final class AxiomCrosshairRenderer {
