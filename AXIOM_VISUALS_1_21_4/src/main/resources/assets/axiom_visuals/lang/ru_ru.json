@@ -1,0 +1,9 @@
+{
+  "key.category.axiom_visuals.main": "AXIOM VISUALS",
+  "key.axiom_visuals.open_menu": "Открыть меню AXIOM VISUALS",
+  "text.axiom_visuals.crosshair_size": "Размер прицела: %s",
+  "text.axiom_visuals.custom_crosshair": "Пользовательский прицел: %s",
+  "gui.axiom_visuals.close": "Закрыть",
+  "options.on": "ВКЛ",
+  "options.off": "ВЫКЛ"
+}
