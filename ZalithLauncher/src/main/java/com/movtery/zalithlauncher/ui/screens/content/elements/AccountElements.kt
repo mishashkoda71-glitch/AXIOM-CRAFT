@@ -312,6 +312,7 @@ fun AccountItem(
     openChangeSkinDialog: () -> Unit = {},
     onRefreshClick: () -> Unit = {},
     onCopyUUID: () -> Unit = {},
+    onRenameClick: () -> Unit = {},
     onDeleteClick: () -> Unit = {}
 ) {
     val selected = currentAccount?.uniqueUUID == account.uniqueUUID
@@ -404,6 +405,15 @@ fun AccountItem(
                                 openChangeSkinDialog()
                             }
                         )
+                        if (account.isLocalAccount()) {
+                            DropdownMenuItem(
+                                text = { Text("Изменить ник") },
+                                onClick = {
+                                    menuExpanded = false
+                                    onRenameClick()
+                                }
+                            )
+                        }
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.account_local_uuid_copy)) },
                             leadingIcon = {
