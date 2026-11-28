@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "axiom_visuals",
+  "version": "${version}",
+  "name": "AXIOM VISUALS",
+  "description": "Client-side visual customization for AXIOM CRAFT (Minecraft 1.21.4).",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.axiom.visuals.AxiomVisualsClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": ">=0.119.4"
+  }
+}
