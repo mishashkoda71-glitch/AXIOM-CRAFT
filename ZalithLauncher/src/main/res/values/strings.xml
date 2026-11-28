@@ -3116,4 +3116,6 @@
     <!-- Closing line of the guide card about editing actual key bindings in the Key section -->
     <string name="guide_joystick_events_events_text2">If you only want to control the game, just edit the actual key bindings in the \"Key\" section</string>
     <string name="theme_color_axiom">AXIOM Purple</string>
+    <string name="axiom_boost_memory_title">AXIOM BOOST · Java memory</string>
+    <string name="axiom_boost_memory_summary">Adjust the memory available to Minecraft. Keep enough RAM free for Android and background services; more allocation does not always mean better performance.</string>
 </resources>
