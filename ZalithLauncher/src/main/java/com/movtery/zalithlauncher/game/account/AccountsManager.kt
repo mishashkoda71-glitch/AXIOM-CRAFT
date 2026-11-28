@@ -259,6 +259,19 @@ object AccountsManager {
     }
 
     /**
+     * Update an existing account without changing which account is selected.
+     */
+    suspend fun suspendUpdateAccount(account: Account) {
+        runCatching {
+            accountDao.saveAccount(account)
+            Logger.info(TAG, "Updated account: ${account.username}")
+        }.onFailure { e ->
+            Logger.error(TAG, "Failed to update account: ${account.username}", e)
+        }
+        suspendReloadAccounts()
+    }
+
+    /**
      * 从数据库中删除账号，并刷新
      */
     fun deleteAccount(account: Account) {
