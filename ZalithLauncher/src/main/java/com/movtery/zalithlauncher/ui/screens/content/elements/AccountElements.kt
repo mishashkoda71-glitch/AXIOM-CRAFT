@@ -225,6 +225,7 @@ sealed interface ServerOperation {
  */
 sealed interface AccountOperation {
     data object None : AccountOperation
+    data class Rename(val account: Account) : AccountOperation
     data class Delete(val account: Account) : AccountOperation
     data class OnFailed(val th: Throwable) : AccountOperation
 
