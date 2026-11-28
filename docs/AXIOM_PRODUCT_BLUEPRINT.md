@@ -5,7 +5,7 @@
 ## Product structure
 
 - **AXIOM CRAFT** — Android launcher for Minecraft: Java Edition.
-- **AXIOM VISUALS** — a separate client-side Fabric mod for cosmetic presentation and quality-of-life visuals.
+- **AXIOM VISUALS** — a separate client-side Fabric mod for cosmetic presentation and quality-of-life visuals. Minimum planned Minecraft version: 1.21.4; older launcher versions remain launchable without VISUALS.
 - **AXIOM BOOST** — conservative performance profiles and telemetry; it must not promise impossible FPS gains or kill Android system processes.
 - **LUMI MUSIC** — an optional music feature inside AXIOM VISUALS, subject to a supported Lumi integration/API and its terms.
 - **Mods** — in-launcher discovery and installation from supported catalog APIs, beginning with Modrinth and then CurseForge when API access and terms permit.
@@ -77,7 +77,7 @@ Use a dark charcoal interface with restrained violet accents, readable contrast,
 ## Technical boundaries
 
 - Keep the existing launcher/game runtime intact while introducing AXIOM modules behind clear interfaces.
-- The visual mod should be developed against explicit Minecraft + Fabric Loader + Fabric API versions. Do not guess compatibility across all Minecraft versions.
+- The launcher targets Minecraft Java Edition 1.16.5 and newer releases when available through version metadata and supported by the runtime. AXIOM VISUALS has a separate minimum target of Minecraft 1.21.4; versions 1.16.5–1.21.3 launch without the VISUALS mod. Develop each VISUALS adapter against explicit Minecraft + Fabric Loader + Fabric API versions. Do not guess compatibility across all Minecraft versions.
 - Touch-first interaction is required for Android; mouse support is additive.
 - The hand editor is a local visual transform only. It must not alter server-side reach, hitboxes, attack timing, player position, or other gameplay mechanics.
 - Target HUD and overlays must not reveal hidden entities or otherwise provide prohibited competitive advantages.
