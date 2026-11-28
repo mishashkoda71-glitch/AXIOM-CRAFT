@@ -3,5 +3,7 @@
   "key.axiom_visuals.open_menu": "Open AXIOM VISUALS menu",
   "text.axiom_visuals.crosshair_size": "Crosshair size: %s",
   "text.axiom_visuals.custom_crosshair": "Custom crosshair: %s",
-  "gui.axiom_visuals.close": "Close"
+  "gui.axiom_visuals.close": "Close",
+  "text.axiom_visuals.show_fps": "FPS counter: %s",
+  "text.axiom_visuals.fps": "FPS: %s"
 }
