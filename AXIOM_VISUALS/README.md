@@ -5,6 +5,8 @@ An original client-side Fabric mod for Minecraft: Java Edition. It is a separate
 ## Current implementation status
 
 - [x] Game-independent Kotlin profile model and validation contract
+- [x] JSON codec and app-private file-backed profile storage
+- [x] Unit tests for round-trip, validation and safe profile names
 - [ ] Profile persistence and import/export
 - [ ] Fabric client module and entrypoint
 - [ ] In-game editor and keybind
