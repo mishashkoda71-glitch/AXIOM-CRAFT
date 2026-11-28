@@ -10,10 +10,6 @@ import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * First real Fabric client entrypoint for AXIOM VISUALS.
- * The Right Shift shortcut opens the in-game feature hub.
- */
 public final class AxiomVisualsClient implements ClientModInitializer {
     public static final String MOD_ID = "axiom_visuals";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
@@ -28,23 +24,21 @@ public final class AxiomVisualsClient implements ClientModInitializer {
     public void onInitializeClient() {
         openMenuKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.axiom_visuals.open_menu",
-                InputConstants.Type.KEYSYM,
-                InputConstants.KEY_RIGHT_SHIFT,
+                InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_RSHIFT,
                 CATEGORY
         ));
+
+        AxiomCrosshairRenderer.register();
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenuKey.consumeClick()) {
                 if (client.player != null) {
-                    client.setScreen(new AxiomVisualsScreen());
+                    client.gui.setScreen(new AxiomVisualsScreen());
                 }
             }
         });
 
-        LOGGER.info("AXIOM VISUALS client initialized. Press Right Shift to open the feature hub.");
-    }
-
-    static Component text(String value) {
-        return Component.literal(value);
+        LOGGER.info("AXIOM VISUALS initialized. Press Right Shift to open the feature menu.");
     }
 }
