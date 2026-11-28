@@ -1,32 +1,41 @@
 # AXIOM VISUALS
 
-A planned original client-side Fabric mod for Minecraft: Java Edition. This project is separate from the Android launcher and is intended to be installed/updated by AXIOM CRAFT.
+An original client-side Fabric mod for Minecraft: Java Edition. It is a separate product from the AXIOM CRAFT Android launcher.
 
-## Initial scope
+## Current implementation status
 
-- Touch-first Hand Studio: drag the first-person hand/item preview; rotate, scale, mirror/swap side where the game API allows; save named profiles.
-- Item Inspect: local 3D preview/rotation of the held item. It is a presentation mode, not an attack or reach modification.
-- HUD editor: reposition and scale supported overlays.
+- [x] Game-independent Kotlin profile model and validation contract
+- [ ] Profile persistence and import/export
+- [ ] Fabric client module and entrypoint
+- [ ] In-game editor and keybind
+- [ ] Minecraft rendering adapters and compatibility tests
+
+The checked-in profile model is a source-level foundation only. It is not wired to Minecraft, Fabric, launcher UI, or disk persistence, and it does not yet change anything in-game.
+
+## Initial feature scope
+
+- Touch-friendly Hand Studio for first-person hand/item presentation.
+- Local item inspection preview.
+- HUD positioning and scaling.
+- Custom crosshair and keyboard/CPS overlays.
 - Cosmetic particles, trails, jump effects, and first-person animations.
 - World presentation presets and low-cost visual modes.
-- LUMI MUSIC: optional playback and now-playing overlay, only after an authorized Lumi integration is identified.
+- AXIOM MUSIC now-playing/controls only through an authorized provider integration.
 
-## Architecture proposal
+All features are client-side presentation. No reach, hitbox, attack, server-state, or hidden-information manipulation is in scope.
 
-- `common/`: game-independent settings models, profile serialization, feature registry.
-- `fabric/`: Fabric entrypoint, keybind/chat command, client lifecycle hooks, render integration.
-- `ui/`: in-game touch/mouse editor screens and draggable handles.
-- `compat/`: version-specific adapters kept separate from feature logic.
-- `test/`: settings serialization and transform math tests.
+## Proposed module boundaries
 
-## Interaction
-
-The in-game chat command (proposed: `/axiom hand`) opens Hand Studio. The editor captures pointer/touch input while open, supports drag-to-move and pinch/gesture scaling on touch devices, and provides Save, Cancel, and Reset actions. It must not hijack normal movement or chat input outside the editor.
+- `common/`: game-independent settings models, profile validation, transform math.
+- `fabric/`: Fabric entrypoint, keybinds, client lifecycle and render integration.
+- `ui/`: in-game editor and draggable handles.
+- `compat/`: Minecraft-version-specific adapters.
+- `test/`: model, serialization and transform tests.
 
 ## Compatibility gate
 
-Before implementation, pin one Minecraft version, Java target, Fabric Loader, Fabric API, and mappings. Keep version-specific rendering hooks behind adapters. Do not claim broad version support until each target is built and tested.
+Before creating the Fabric build, pin a Minecraft version, Java target, Fabric Loader, Fabric API, mappings and Fabric Loom version together. Keep version-specific rendering hooks behind adapters. Do not claim compatibility until each target is built and tested.
 
-## Status
+## Interaction goals
 
-Design and architecture only. No compiled JAR or implemented in-game rendering is included yet.
+The proposed `/axiom hand` command opens Hand Studio. The editor should capture pointer/touch input only while open, support drag-to-move and pinch/gesture scaling, and provide Save, Cancel and Reset. It must not hijack normal movement or chat input outside the editor.
