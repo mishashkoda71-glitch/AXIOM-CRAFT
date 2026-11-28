@@ -15,6 +15,7 @@ public final class AxiomVisualsConfig {
 
     public boolean customCrosshairEnabled = false;
     public boolean showFps = false;
+    public boolean showCoordinates = false;
     public int crosshairSize = 8;
     public int crosshairThickness = 2;
     public int crosshairGap = 3;
