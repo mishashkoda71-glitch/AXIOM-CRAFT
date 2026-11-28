@@ -7,5 +7,7 @@
   "options.on": "ВКЛ",
   "options.off": "ВЫКЛ",
   "text.axiom_visuals.show_fps": "Счётчик FPS: %s",
-  "text.axiom_visuals.fps": "FPS: %s"
+  "text.axiom_visuals.fps": "FPS: %s",
+  "text.axiom_visuals.show_coordinates": "Координаты: %s",
+  "text.axiom_visuals.coordinates": "XYZ: %s %s %s"
 }
