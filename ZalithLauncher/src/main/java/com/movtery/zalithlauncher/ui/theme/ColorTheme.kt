@@ -32,6 +32,7 @@ data class ColorTheme(
 
 enum class ColorThemeType {
     DYNAMIC,
+    AXIOM,
     EMBERMIRE,
     VELVET_ROSE,
     MISTWAVE,
