@@ -19,9 +19,22 @@ public final class AxiomCrosshairRenderer {
                                 vanilla.render(context, tickCounter);
                             }
                             drawFps(context, config);
+                            drawCoordinates(context, config);
+                    drawCoordinates(context, config);
                         })
                 )
         );
+    }
+
+    private static void drawCoordinates(DrawContext context, AxiomVisualsConfig config) {
+        if (!config.showCoordinates) return;
+        var client = net.minecraft.client.MinecraftClient.getInstance();
+        if (client.player == null) return;
+        var pos = client.player.getBlockPos();
+        int y = config.showFps ? 18 : 6;
+        context.drawTextWithShadow(client.textRenderer,
+                net.minecraft.text.Text.translatable("text.axiom_visuals.coordinates", pos.getX(), pos.getY(), pos.getZ()),
+                6, y, 0xFFFFFFFF);
     }
 
     private static void drawFps(DrawContext context, AxiomVisualsConfig config) {
