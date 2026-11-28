@@ -5,5 +5,7 @@
   "text.axiom_visuals.custom_crosshair": "Пользовательский прицел: %s",
   "gui.axiom_visuals.close": "Закрыть",
   "options.on": "ВКЛ",
-  "options.off": "ВЫКЛ"
+  "options.off": "ВЫКЛ",
+  "text.axiom_visuals.show_fps": "Счётчик FPS: %s",
+  "text.axiom_visuals.fps": "FPS: %s"
 }
