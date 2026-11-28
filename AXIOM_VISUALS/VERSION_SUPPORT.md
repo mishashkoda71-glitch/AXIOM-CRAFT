@@ -1,16 +1,19 @@
 # AXIOM VISUALS Minecraft version support
 
-## Priority
+## Compatibility rule
 
-1. **Minecraft 1.21.11 is the primary release target.**
-2. Minecraft 1.21.4 is the oldest planned compatibility target.
-3. Intermediate 1.21.x releases are added as separate build targets after the two endpoints pass CI.
+AXIOM VISUALS is a separate Fabric client mod. Its minimum planned Minecraft version is **1.21.4**.
 
-## Why separate builds are required
+Minecraft 1.16.5–1.21.3 can be launched by AXIOM CRAFT where the runtime supports them, but those versions do **not** receive AXIOM VISUALS. Do not show the mod as installable for those versions.
 
-Minecraft 1.21.11 is the final obfuscated Minecraft release. Minecraft 26.1 and newer are unobfuscated and use a different Fabric Loom plugin variant and changed game APIs. A single JAR must not be advertised as compatible across 1.21.4, 1.21.11 and 26.x without compiling and testing the version-specific adapters.
+## Priority targets
 
-The primary source tree has now been ported from the experimental 26.3-era API to the Minecraft 1.21.11 Yarn API. This is a source-level migration, **not yet a verified build**. CI must resolve dependencies and compile the remapped JAR before compatibility can be claimed. Minecraft 1.21.4 will use a separate adapter/build after 1.21.11 passes.
+1. **Minecraft 1.21.4 — minimum compatibility target.**
+2. **Minecraft 1.21.11 — primary development/release target.**
+3. Minecraft 1.21.5–1.21.10 — separate version-specific builds/adapters.
+4. Newer Minecraft releases — add after adapting and testing their Fabric APIs.
+
+A universal JAR is not assumed. Minecraft/Fabric APIs and Loom toolchains change between releases, so each supported range needs its own compatible build.
 
 ## Pinned toolchain references
 
@@ -21,26 +24,34 @@ The primary source tree has now been ported from the experimental 26.3-era API t
 - Fabric Loom: 1.14.0
 - Fabric API: 0.141.6+1.21.11
 - Yarn mappings: 1.21.11+build.6
-- Loom plugin family: `net.fabricmc.fabric-loom-remap`
+- Loom plugin: `net.fabricmc.fabric-loom-remap`
 - Gradle: 9.2 or newer (CI currently uses 9.6.0)
 
-### 1.21.4 (compatibility target)
+The 1.21.11 source migration is present, but compilation and in-game runtime verification still need to pass before release.
+
+### 1.21.4 (minimum)
 - Minecraft: 1.21.4
 - Java: 21
-- Fabric Loader: 0.16.9 or newer stable compatible loader
+- Fabric Loader: 0.16.9
 - Fabric Loom: 1.9
-- Loom plugin family: legacy/remapping `fabric-loom`
-- Fabric API must be pinned to a published 1.21.4 build when the target adapter is created.
+- Fabric API: 0.111.0+1.21.4 (pinned baseline)
+- Yarn mappings: 1.21.4+build.8
+- Loom plugin: legacy/remapping `fabric-loom`
+
+The 1.21.4 adapter is a separate build target and must not reuse 1.21.11 compiled classes. Its source and CI build still need to be implemented and verified.
+
+## Version matrix
+
+| Minecraft version | Launcher | VISUALS |
+|---|---|---|
+| 1.16.5–1.21.3 | Launch where runtime supports it | Not supported |
+| 1.21.4 | Launch | Minimum adapter planned |
+| 1.21.5–1.21.10 | Launch | Individual adapters/builds required |
+| 1.21.11 | Launch | Primary target; not release-verified yet |
+| Newer versions | Metadata/runtime dependent | Add after port and verification |
 
 ## Release gate
 
-A version is supported only after:
-- its dedicated Gradle target resolves dependencies;
-- Java compilation succeeds;
-- a remapped mod JAR is produced;
-- a clean Fabric instance launches with the mod;
-- the Right Shift menu opens;
-- custom crosshair enable/disable and config persistence are verified;
-- no other target's classes are accidentally included in the JAR.
+A version is supported only after its dedicated build resolves dependencies, compiles, produces a remapped JAR, launches in a clean Fabric instance, opens the Right Shift menu, and verifies crosshair behavior/config persistence.
 
-Until then, compatibility is planned, not claimed.
+Until then, compatibility is planned/in development, not released.
