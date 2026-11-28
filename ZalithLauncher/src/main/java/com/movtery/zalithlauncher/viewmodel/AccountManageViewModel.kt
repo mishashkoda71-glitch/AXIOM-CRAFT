@@ -164,6 +164,8 @@ sealed interface AccountManageIntent {
     data class DeleteServer(val server: AuthServer) : AccountManageIntent
 
     /** 删除账号及其相关数据 */
+    data class RenameLocalAccount(val account: Account, val newUserName: String) : AccountManageIntent
+
     data class DeleteAccount(val account: Account) : AccountManageIntent
 
     /** 刷新账号的登录凭据（Token） */
@@ -366,6 +368,7 @@ class AccountManageViewModel @AssistedInject constructor(
             is AccountManageIntent.LoginWithOtherServer -> loginWithOtherServer(intent)
             is AccountManageIntent.AddServer -> addServer(intent.url)
             is AccountManageIntent.DeleteServer -> deleteServer(intent.server)
+            is AccountManageIntent.RenameLocalAccount -> renameLocalAccount(intent.account, intent.newUserName)
             is AccountManageIntent.DeleteAccount -> deleteAccount(intent.account)
             is AccountManageIntent.RefreshAccount -> refreshAccount(intent.account)
             is AccountManageIntent.ReloginOtherAccount -> reloginOtherAccount(intent)
@@ -722,6 +725,18 @@ class AccountManageViewModel @AssistedInject constructor(
                 }
             )
         )
+    }
+
+    /** Rename only an offline/local profile; authenticated provider names remain provider-controlled. */
+    private fun renameLocalAccount(account: Account, newUserName: String) {
+        if (!account.isLocalAccount()) return
+        if (!newUserName.matches(Regex("[A-Za-z0-9_]{3,16}"))) return
+
+        viewModelScope.launch(Dispatchers.IO) {
+            account.username = newUserName
+            account.profileId = getLocalUUIDWithSkinModel(newUserName, account.skinModelType)
+            AccountsManager.suspendSaveAccount(account)
+        }
     }
 
     /** 创建离线账号 */
