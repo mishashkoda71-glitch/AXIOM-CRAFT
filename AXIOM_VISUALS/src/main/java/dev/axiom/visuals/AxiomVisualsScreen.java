@@ -44,9 +44,22 @@ public final class AxiomVisualsScreen extends Screen {
         ).dimensions(centerX - 110, centerY + 30, 220, 20).build());
 
         this.addDrawableChild(ButtonWidget.builder(
+                coordinatesLabel(config),
+                button -> {
+                    config.showCoordinates = !config.showCoordinates;
+                    config.save();
+                    button.setMessage(coordinatesLabel(config));
+                }
+        ).dimensions(centerX - 110, centerY + 56, 220, 20).build());
+
+        this.addDrawableChild(ButtonWidget.builder(
                 Text.translatable("gui.axiom_visuals.close"),
                 button -> this.close()
-        ).dimensions(centerX - 110, centerY + 56, 220, 20).build());
+        ).dimensions(centerX - 110, centerY + 82, 220, 20).build());
+    }
+
+    private static Text coordinatesLabel(AxiomVisualsConfig config) {
+        return Text.translatable("text.axiom_visuals.show_coordinates", Text.translatable(config.showCoordinates ? "options.on" : "options.off"));
     }
 
     private static Text fpsLabel(AxiomVisualsConfig config) {
