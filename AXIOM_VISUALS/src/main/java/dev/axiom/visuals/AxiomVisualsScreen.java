@@ -26,22 +26,22 @@ public final class AxiomVisualsScreen extends Screen {
         ).dimensions(centerX - 110, centerY - 24, 220, 20).build());
 
         this.addDrawableChild(ButtonWidget.builder(
-                Text.literal("Crosshair size: " + config.crosshairSize),
+                Text.translatable("text.axiom_visuals.crosshair_size", config.crosshairSize),
                 button -> {
                     config.crosshairSize = config.crosshairSize >= 20 ? 4 : config.crosshairSize + 4;
                     config.save();
-                    button.setMessage(Text.literal("Crosshair size: " + config.crosshairSize));
+                    button.setMessage(Text.translatable("text.axiom_visuals.crosshair_size", config.crosshairSize));
                 }
         ).dimensions(centerX - 110, centerY + 2, 220, 20).build());
 
         this.addDrawableChild(ButtonWidget.builder(
-                Text.literal("Close"),
+                Text.translatable("gui.axiom_visuals.close"),
                 button -> this.close()
         ).dimensions(centerX - 110, centerY + 30, 220, 20).build());
     }
 
     private static Text crosshairLabel(AxiomVisualsConfig config) {
-        return Text.literal("Custom crosshair: " + (config.customCrosshairEnabled ? "ON" : "OFF"));
+        return Text.translatable("text.axiom_visuals.custom_crosshair", Text.translatable(config.customCrosshairEnabled ? "options.on" : "options.off"));
     }
 
     @Override
