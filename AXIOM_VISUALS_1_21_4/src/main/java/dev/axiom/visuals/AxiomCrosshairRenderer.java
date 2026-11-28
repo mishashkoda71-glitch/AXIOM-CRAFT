@@ -1,0 +1,43 @@
+package dev.axiom.visuals;
+
+import net.fabricmc.fabric.api.client.rendering.v1.HudLayerRegistrationCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.IdentifiedLayer;
+import net.minecraft.client.gui.DrawContext;
+
+/** Replaces the vanilla crosshair using the 1.21.4 Fabric HUD layer API. */
+public final class AxiomCrosshairRenderer {
+    private AxiomCrosshairRenderer() {}
+
+    public static void register() {
+        HudLayerRegistrationCallback.EVENT.register(layeredDrawer ->
+                layeredDrawer.replaceLayer(IdentifiedLayer.CROSSHAIR, vanilla ->
+                        IdentifiedLayer.of(vanilla.id(), (context, tickCounter) -> {
+                            AxiomVisualsConfig config = AxiomVisualsConfig.get();
+                            if (!config.customCrosshairEnabled) {
+                                vanilla.render(context, tickCounter);
+                                return;
+                            }
+                            draw(context, config);
+                        })
+                )
+        );
+    }
+
+    private static void draw(DrawContext context, AxiomVisualsConfig config) {
+        int centerX = context.getScaledWindowWidth() / 2;
+        int centerY = context.getScaledWindowHeight() / 2;
+        int half = config.crosshairSize / 2;
+        int thickness = config.crosshairThickness;
+        int gap = config.crosshairGap;
+        int color = config.crosshairColor;
+
+        context.fill(centerX - half, centerY - gap - thickness,
+                centerX + half, centerY - gap, color);
+        context.fill(centerX - half, centerY + gap,
+                centerX + half, centerY + gap + thickness, color);
+        context.fill(centerX - gap - thickness, centerY - half,
+                centerX - gap, centerY + half, color);
+        context.fill(centerX + gap, centerY - half,
+                centerX + gap + thickness, centerY + half, color);
+    }
+}
