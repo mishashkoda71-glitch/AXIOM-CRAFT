@@ -13,14 +13,23 @@ public final class AxiomCrosshairRenderer {
                 layeredDrawer.replaceLayer(IdentifiedLayer.CROSSHAIR, vanilla ->
                         IdentifiedLayer.of(vanilla.id(), (context, tickCounter) -> {
                             AxiomVisualsConfig config = AxiomVisualsConfig.get();
-                            if (!config.customCrosshairEnabled) {
+                            if (config.customCrosshairEnabled) {
+                                draw(context, config);
+                            } else {
                                 vanilla.render(context, tickCounter);
-                                return;
                             }
-                            draw(context, config);
+                            drawFps(context, config);
                         })
                 )
         );
+    }
+
+    private static void drawFps(DrawContext context, AxiomVisualsConfig config) {
+        if (!config.showFps) return;
+        var client = net.minecraft.client.MinecraftClient.getInstance();
+        context.drawTextWithShadow(client.textRenderer,
+                net.minecraft.text.Text.translatable("text.axiom_visuals.fps", client.getCurrentFps()),
+                6, 6, 0xFFFFFFFF);
     }
 
     private static void draw(DrawContext context, AxiomVisualsConfig config) {
