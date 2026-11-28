@@ -12,6 +12,7 @@ on:
   pull_request:
     paths:
       - "AXIOM_VISUALS/**"
+      - "AXIOM_VISUALS_1_21_4/**"
       - ".github/workflows/axiom-visuals.yml"
 
 permissions:
