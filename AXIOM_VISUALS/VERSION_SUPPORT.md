@@ -38,7 +38,7 @@ The 1.21.11 source migration is present, but compilation and in-game runtime ver
 - Yarn mappings: 1.21.4+build.8
 - Loom plugin: legacy/remapping `fabric-loom`
 
-The 1.21.4 adapter is a separate build target and must not reuse 1.21.11 compiled classes. Its source and CI build still need to be implemented and verified.
+The 1.21.4 adapter is implemented as a separate build target under `AXIOM_VISUALS_1_21_4/` and does not reuse 1.21.11 compiled classes. It uses `HudLayerRegistrationCallback` and the 1.21.4 string-based keybinding category API. Its CI compile and in-game behavior still need to pass verification.
 
 ## Version matrix
 
