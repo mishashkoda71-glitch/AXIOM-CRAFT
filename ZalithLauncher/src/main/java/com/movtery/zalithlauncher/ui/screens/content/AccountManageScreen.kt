@@ -829,8 +829,14 @@ private fun AccountOperation(
             SimpleEditDialog(
                 title = "Изменить ник",
                 value = userName,
-                onValueChange = { userName = it.filter { char -> char.isLetterOrDigit() || char == '_' }.take(16) },
+                onValueChange = { userName = it.filter { char -> char in 'A'..'Z' || char in 'a'..'z' || char in '0'..'9' || char == '_' }.take(16) },
                 label = { Text("Ник Minecraft (3–16 символов)") },
+                isError = userName.length !in 3..16,
+                supportingText = {
+                    if (userName.length !in 3..16) {
+                        Text("Используй от 3 до 16 символов: A–Z, a–z, 0–9 и _")
+                    }
+                },
                 singleLine = true,
                 onDismissRequest = {
                     actions.onIntent(AccountManageIntent.UpdateAccountOp(AccountOperation.None))
@@ -839,8 +845,8 @@ private fun AccountOperation(
                     val normalized = userName.trim()
                     if (normalized.matches(Regex("[A-Za-z0-9_]{3,16}"))) {
                         actions.onIntent(AccountManageIntent.RenameLocalAccount(operation.account, normalized))
+                        actions.onIntent(AccountManageIntent.UpdateAccountOp(AccountOperation.None))
                     }
-                    actions.onIntent(AccountManageIntent.UpdateAccountOp(AccountOperation.None))
                 }
             )
         }
