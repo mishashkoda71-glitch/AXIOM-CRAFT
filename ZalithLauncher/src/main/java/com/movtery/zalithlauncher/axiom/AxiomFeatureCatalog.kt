@@ -53,7 +53,7 @@ object AxiomFeatureCatalog {
         AxiomFeature("lighting", "Lighting Effects", AxiomFeatureGroup.GRAPHICS, "Adjust supported lighting presentation effects."),
         AxiomFeature("water-effects", "Water Effects", AxiomFeatureGroup.GRAPHICS, "Adjust supported water presentation effects."),
         AxiomFeature("cinematic-mode", "Cinematic Mode", AxiomFeatureGroup.GRAPHICS, "Enable a cinematic presentation preset."),
-        AxiomFeature("lumi-music", "LUMI MUSIC", AxiomFeatureGroup.MUSIC, "Optional authorized Lumi playback integration."),
+        AxiomFeature("axiom-music", "AXIOM MUSIC", AxiomFeatureGroup.MUSIC, "In-game music controls through an authorized provider or user-authorized local audio."),
         AxiomFeature("music-overlay", "Music Overlay", AxiomFeatureGroup.MUSIC, "Show now-playing track and artist metadata."),
         AxiomFeature("visual-presets", "Visual Presets", AxiomFeatureGroup.GRAPHICS, "Apply curated visual configurations."),
         AxiomFeature("visual-profiles", "Visual Profiles", AxiomFeatureGroup.GRAPHICS, "Save, export, and import personal visual profiles."),
