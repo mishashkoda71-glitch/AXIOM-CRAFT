@@ -624,6 +624,10 @@ fun ZalithLauncherTheme(
             }
 
             darkTheme -> when (colorTheme) {
+                ColorThemeType.AXIOM -> customDark(
+                    color = Color(0xFFB388FF),
+                    style = customPaletteStyle
+                )
                 ColorThemeType.EMBERMIRE -> embermireDark
                 ColorThemeType.VELVET_ROSE -> velvetRoseDark
                 ColorThemeType.MISTWAVE -> mistwaveDark
@@ -639,6 +643,10 @@ fun ZalithLauncherTheme(
             }
 
             else -> when (colorTheme) {
+                ColorThemeType.AXIOM -> customLight(
+                    color = Color(0xFF7C4DFF),
+                    style = customPaletteStyle
+                )
                 ColorThemeType.EMBERMIRE -> embermireLight
                 ColorThemeType.VELVET_ROSE -> velvetRoseLight
                 ColorThemeType.MISTWAVE -> mistwaveLight
