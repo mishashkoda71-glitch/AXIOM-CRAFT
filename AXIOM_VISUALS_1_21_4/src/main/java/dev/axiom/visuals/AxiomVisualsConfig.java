@@ -13,6 +13,7 @@ public final class AxiomVisualsConfig {
     private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("axiom-visuals.json");
 
     public boolean customCrosshairEnabled = false;
+    public boolean showFps = false;
     public int crosshairSize = 8;
     public int crosshairThickness = 2;
     public int crosshairGap = 3;
