@@ -97,8 +97,40 @@ object HomeCards {
 
     /** 系统卡片（不可变更） */
     fun systemCards(): List<SystemCard> = buildList {
+        add(axiomWelcomeCard())
         if (BuildConfig.DEBUG) {
             add(debugWarningCard())
+        }
+    }
+
+    /**
+     * AXIOM identity card. This is intentionally informational and does not
+     * replace the upstream launcher navigation or game-launch flow.
+     */
+    private fun axiomWelcomeCard() = SystemCard(id = "system_axiom_welcome") {
+        BackgroundCard(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.extraLarge
+        ) {
+            Column(
+                modifier = Modifier.padding(horizontal = 18.dp, vertical = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text(
+                    text = "AXIOM CRAFT",
+                    color = MaterialTheme.colorScheme.primary,
+                    style = MaterialTheme.typography.headlineSmall
+                )
+                Text(
+                    text = "Minecraft Java launcher for Android",
+                    style = MaterialTheme.typography.titleSmall
+                )
+                Text(
+                    text = "Unofficial modified version. Built on the Zalith Launcher project.",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
         }
     }
 
