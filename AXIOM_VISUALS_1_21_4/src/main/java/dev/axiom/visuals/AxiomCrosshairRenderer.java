@@ -20,7 +20,6 @@ public final class AxiomCrosshairRenderer {
                             }
                             drawFps(context, config);
                             drawCoordinates(context, config);
-                    drawCoordinates(context, config);
                         })
                 )
         );
