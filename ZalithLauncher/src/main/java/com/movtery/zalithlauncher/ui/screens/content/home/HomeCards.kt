@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -39,6 +40,7 @@ import com.movtery.zalithlauncher.BuildKeys
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.ui.components.BackgroundCard
 import com.movtery.zalithlauncher.ui.screens.content.home.server.ServerCardContent
+import com.movtery.zalithlauncher.ui.screens.content.home.server.ServerCardManager
 import com.movtery.zalithlauncher.ui.screens.content.home.version.VersionCardContent
 
 /** 系统卡片（不可变更），由启动器自行提供并绘制在网格之外 */
@@ -98,6 +100,7 @@ object HomeCards {
     /** 系统卡片（不可变更） */
     fun systemCards(): List<SystemCard> = buildList {
         add(axiomWelcomeCard())
+        add(axiomRecommendedServersCard())
         if (BuildConfig.DEBUG) {
             add(debugWarningCard())
         }
@@ -130,6 +133,61 @@ object HomeCards {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     style = MaterialTheme.typography.bodySmall
                 )
+            }
+        }
+    }
+
+    /**
+     * Curated server shortcuts. Tapping Add creates a normal, ping-enabled home server card.
+     * Addresses are published by the server operators or established server listings.
+     */
+    private fun axiomRecommendedServersCard() = SystemCard(id = "system_axiom_recommended_servers") {
+        BackgroundCard(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.extraLarge
+        ) {
+            Column(
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text(
+                    text = "Рекомендуемые серверы",
+                    color = MaterialTheme.colorScheme.primary,
+                    style = MaterialTheme.typography.titleLarge
+                )
+                Text(
+                    text = "Добавь сервер на главный экран. Онлайн и статус будут проверяться самим лаунчером.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                listOf(
+                    Triple("FunTime", "play.funtime.su", "Анархия · мини-игры · BedWars"),
+                    Triple("ReallyWorld", "mc.reallyworld.me", "Выживание · экономика · PvP"),
+                    Triple("Hypixel", "mc.hypixel.net", "Bed Wars · SkyWars · мини-игры")
+                ).forEach { (name, address, description) ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(text = name, style = MaterialTheme.typography.titleSmall)
+                            Text(
+                                text = "$description  ·  $address",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Button(
+                            onClick = {
+                                ServerCardManager.addCard(name = name, serverIp = address)
+                            },
+                            enabled = !ServerCardManager.hasCard(address)
+                        ) {
+                            Text(if (ServerCardManager.hasCard(address)) "Добавлен" else "Добавить")
+                        }
+                    }
+                }
             }
         }
     }
