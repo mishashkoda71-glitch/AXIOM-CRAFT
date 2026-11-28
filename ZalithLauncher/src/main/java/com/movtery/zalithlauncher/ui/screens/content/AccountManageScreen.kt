@@ -64,6 +64,7 @@ import com.movtery.zalithlauncher.game.account.auth_server.data.AuthServer
 import com.movtery.zalithlauncher.game.account.isAuthServerAccount
 import com.movtery.zalithlauncher.game.account.isMicrosoftAccount
 import com.movtery.zalithlauncher.game.account.isMicrosoftLogging
+import com.movtery.zalithlauncher.game.account.isLocalAccount
 import com.movtery.zalithlauncher.game.account.wardrobe.toArmModel
 import com.movtery.zalithlauncher.game.account.yggdrasil.PlayerProfile
 import com.movtery.zalithlauncher.ui.AndroidStringText
@@ -726,6 +727,11 @@ private fun AccountsLayout(
                         onCopyUUID = {
                             copyText(COPY_LABEL_ACCOUNT_UUID, account.profileId, context, true)
                         },
+                        onRenameClick = {
+                            if (account.isLocalAccount()) {
+                                actions.onIntent(AccountManageIntent.UpdateAccountOp(AccountOperation.Rename(account)))
+                            }
+                        },
                         onDeleteClick = {
                             actions.onIntent(
                                 AccountManageIntent.UpdateAccountOp(
@@ -816,6 +822,29 @@ private fun AccountOperation(
     actions: AccountActions
 ) {
     when (operation) {
+        is AccountOperation.Rename -> {
+            var userName by rememberSaveable(operation.account.uniqueUUID) {
+                mutableStateOf(operation.account.username)
+            }
+            SimpleEditDialog(
+                title = "Изменить ник",
+                value = userName,
+                onValueChange = { userName = it.filter { char -> char.isLetterOrDigit() || char == '_' }.take(16) },
+                label = { Text("Ник Minecraft (3–16 символов)") },
+                singleLine = true,
+                onDismissRequest = {
+                    actions.onIntent(AccountManageIntent.UpdateAccountOp(AccountOperation.None))
+                },
+                onConfirm = {
+                    val normalized = userName.trim()
+                    if (normalized.matches(Regex("[A-Za-z0-9_]{3,16}"))) {
+                        actions.onIntent(AccountManageIntent.RenameLocalAccount(operation.account, normalized))
+                    }
+                    actions.onIntent(AccountManageIntent.UpdateAccountOp(AccountOperation.None))
+                }
+            )
+        }
+
         is AccountOperation.Delete -> {
             SimpleAlertDialog(
                 title = stringResource(R.string.account_delete_title),
