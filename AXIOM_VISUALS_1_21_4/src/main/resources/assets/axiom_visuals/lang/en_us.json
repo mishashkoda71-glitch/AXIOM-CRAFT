@@ -1,4 +1,7 @@
 {
   "key.category.axiom_visuals.main": "AXIOM VISUALS",
-  "key.axiom_visuals.open_menu": "Open AXIOM VISUALS menu"
+  "key.axiom_visuals.open_menu": "Open AXIOM VISUALS menu",
+  "text.axiom_visuals.crosshair_size": "Crosshair size: %s",
+  "text.axiom_visuals.custom_crosshair": "Custom crosshair: %s",
+  "gui.axiom_visuals.close": "Close"
 }
