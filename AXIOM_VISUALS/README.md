@@ -4,10 +4,10 @@ An original client-side Fabric mod for Minecraft: Java Edition. It is a separate
 
 ## Minecraft compatibility
 
-- Minimum planned version for AXIOM VISUALS: **1.21.4**.
-- Primary development target: **1.21.11**.
-- Minecraft 1.16.5–1.21.3 can be launched by AXIOM CRAFT where the runtime supports them, but AXIOM VISUALS is not compatible with those versions.
-- Minecraft 1.21.4 and newer require version-specific builds/adapters. Do not install a JAR built for another Minecraft version unless its compatibility metadata explicitly allows it.
+- AXIOM VISUALS targets Minecraft **1.21.4 through 1.21.11 inclusive**.
+- Minecraft 1.16.5–1.21.3 can be launched by AXIOM CRAFT where the runtime supports them, but AXIOM VISUALS is unavailable for those versions.
+- Every Minecraft version from 1.21.4 to 1.21.11 requires its matching version-specific build/adapter. Do not install a JAR built for another Minecraft version unless its compatibility metadata explicitly allows it.
+- Versions newer than 1.21.11 are not yet targeted.
 - See [VERSION_SUPPORT.md](VERSION_SUPPORT.md) for the adapter matrix and verification status.
 
 ## Implemented in the current 1.21.11 source
