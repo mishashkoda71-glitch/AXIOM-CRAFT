@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -39,6 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.unit.dp
 import com.movtery.cardgrid.model.CardLimits
 import com.movtery.cardgrid.model.CardType
@@ -237,9 +239,24 @@ object HomeCards {
                             onClick = {
                                 ServerCardManager.addCard(name = name, serverIp = address)
                             },
-                            enabled = !ServerCardManager.hasCard(address)
+                            enabled = !ServerCardManager.hasCard(address),
+                            shape = RoundedCornerShape(14.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = Color(0xFF7045B5),
+                                contentColor = Color.White,
+                                disabledContainerColor = Color(0xFF292333),
+                                disabledContentColor = Color(0xFFB7AFC4)
+                            ),
+                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+                            elevation = ButtonDefaults.buttonElevation(
+                                defaultElevation = 3.dp,
+                                pressedElevation = 0.dp
+                            )
                         ) {
-                            Text(if (ServerCardManager.hasCard(address)) "Добавлен" else "Добавить")
+                            Text(
+                                text = if (ServerCardManager.hasCard(address)) "Добавлен" else "Добавить",
+                                style = MaterialTheme.typography.labelLarge
+                            )
                         }
                     }
                 }
