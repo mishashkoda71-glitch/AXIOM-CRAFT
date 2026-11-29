@@ -1,13 +1,30 @@
 # AXIOM Platform
 
-This folder is the planned home for the AXIOM website and account backend.
+This folder is the home for the AXIOM website prototype and the planned account backend.
 
 **Brand:** AXIOM  
-**Domain:** https://axiomvisual.com (DNS/ownership not yet verified)  
+**Domain:** https://axiomvisual.com (DNS/ownership must be verified before launch)  
 **Identity:** one AXIOM ID shared by the website and AXIOM VISUALS  
 **Theme:** black / violet
 
-The architecture and first database model are documented here:
+## Website prototype
+
+The first responsive black-and-violet landing page is in `web/`:
+
+- `web/index.html`
+- `web/styles.css`
+- `web/app.js`
+
+To preview locally with Python installed:
+
+```bash
+cd AXIOM_PLATFORM/web
+python -m http.server 8080
+```
+
+Then open `http://localhost:8080`. The sign-in dialog is explicitly a preview; no account backend is connected yet.
+
+## Architecture and data model
 
 - [Platform architecture](../docs/AXIOM_PLATFORM_ARCHITECTURE.md)
 - [SQLite schema](database/001_initial_schema.sql)
@@ -21,6 +38,6 @@ The architecture and first database model are documented here:
 
 ## Current status
 
-This is an architecture/data-model foundation, not a running website or deployed server. No passwords, payment credentials, signing secrets, or provider API keys belong in this directory.
+The website is a static frontend prototype. The database schema is an initial design artifact. There is no running API, real registration/login, payment processing, deployed server, or production domain configuration yet.
 
-The first implementation milestone is a small API with secure account/session handling, followed by the website and the AXIOM VISUALS client integration.
+No passwords, payment credentials, signing secrets, or provider API keys belong in this directory. The next implementation milestone is a small API with secure account/session handling, followed by connecting the website and AXIOM VISUALS.
