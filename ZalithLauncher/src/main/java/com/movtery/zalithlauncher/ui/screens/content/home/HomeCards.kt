@@ -18,12 +18,18 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.home
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
@@ -112,28 +118,76 @@ object HomeCards {
      * replace the upstream launcher navigation or game-launch flow.
      */
     private fun axiomWelcomeCard() = SystemCard(id = "system_axiom_welcome") {
-        BackgroundCard(
-            modifier = Modifier.fillMaxWidth(),
-            shape = MaterialTheme.shapes.extraLarge
+        val shape = RoundedCornerShape(28.dp)
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(shape)
+                .background(
+                    Brush.linearGradient(
+                        colors = listOf(
+                            Color(0xFF21143B),
+                            Color(0xFF151020),
+                            Color(0xFF0D0C14)
+                        )
+                    )
+                )
+                .border(
+                    width = 1.dp,
+                    brush = Brush.linearGradient(
+                        colors = listOf(Color(0xFF9B6CFF), Color(0xFF49316F), Color(0xFF292039))
+                    ),
+                    shape = shape
+                )
         ) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .size(116.dp)
+                    .background(
+                        Brush.radialGradient(
+                            colors = listOf(Color(0x557C4DFF), Color.Transparent)
+                        ),
+                        shape = RoundedCornerShape(bottomStart = 116.dp)
+                    )
+            )
             Column(
-                modifier = Modifier.padding(horizontal = 18.dp, vertical = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    text = "AXIOM CRAFT",
-                    color = MaterialTheme.colorScheme.primary,
+                    text = "A X I O M   /   C R A F T",
+                    color = Color(0xFFC5A8FF),
+                    style = MaterialTheme.typography.labelLarge
+                )
+                Text(
+                    text = "ТВОЙ МИР. ТВОИ ПРАВИЛА.",
+                    color = Color(0xFFF7F2FF),
                     style = MaterialTheme.typography.headlineSmall
                 )
                 Text(
-                    text = "Minecraft Java launcher for Android",
-                    style = MaterialTheme.typography.titleSmall
+                    text = "MINECRAFT JAVA EDITION  •  ANDROID",
+                    color = Color(0xFFB9A9D1),
+                    style = MaterialTheme.typography.labelSmall
                 )
                 Text(
-                    text = "Unofficial modified version. Built on the Zalith Launcher project.",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    text = "Собственный интерфейс AXIOM. Знакомое ядро запуска — совершенно новый стиль.",
+                    color = Color(0xFFD2C8E2),
                     style = MaterialTheme.typography.bodySmall
                 )
+                Box(
+                    modifier = Modifier
+                        .padding(top = 2.dp)
+                        .clip(RoundedCornerShape(50))
+                        .background(Color(0xFF382457))
+                        .padding(horizontal = 12.dp, vertical = 6.dp)
+                ) {
+                    Text(
+                        text = "●  AXIOM EXPERIENCE",
+                        color = Color(0xFFE2D2FF),
+                        style = MaterialTheme.typography.labelSmall
+                    )
+                }
             }
         }
     }
