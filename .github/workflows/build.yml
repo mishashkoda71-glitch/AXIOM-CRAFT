@@ -1,4 +1,4 @@
-name: Build APK
+name: AXIOM-CRAFT Android Build
 
 on:
   workflow_dispatch:
@@ -28,6 +28,9 @@ on:
         required: false
       LEGAL_DOCS_TOKEN:
         required: false
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -96,6 +99,10 @@ jobs:
           echo "Using NDK at $ndk"
           test -f "$ndk/source.properties"
           echo "ANDROID_NDK_HOME=$ndk" >> "$GITHUB_ENV"
+
+      - name: Run unit tests and Android lint
+        if: matrix.arch == 'all'
+        run: ./gradlew ZalithLauncher:testDebugUnitTest ZalithLauncher:lintDebug -Darch=all
 
       - name: Build APK for ${{ matrix.arch }}
         run: |
