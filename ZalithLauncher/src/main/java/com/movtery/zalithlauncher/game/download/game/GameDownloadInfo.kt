@@ -40,4 +40,6 @@ data class GameDownloadInfo(
     val legacyFabricAPI: ModVersion? = null,
     val quilt: QuiltVersion? = null,
     val quiltAPI: ModVersion? = null,
+    /** Install the AXIOM VISUALS companion mod with this game version. */
+    val installAxiomVisuals: Boolean = false,
 )
