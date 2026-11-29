@@ -1,10 +1,13 @@
-name: Build CI
+name: AXIOM-CRAFT Build CI
 
 on:
   push:
     branches:
       - '**'
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   Build:
