@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -255,7 +256,7 @@ fun DownloadGameWithAddonScreen(
                 currentAddon = viewModel.currentAddon,
                 refreshIcon = viewModel.refreshIcon,
                 refreshErrorCheck = refreshErrorCheck,
-                onInstall = { customVersionName ->
+                onInstall = { customVersionName, installAxiomVisuals ->
                     onInstall(
                         GameDownloadInfo(
                             gameVersion = key.gameVersion,
@@ -275,7 +276,8 @@ fun DownloadGameWithAddonScreen(
                             quilt = viewModel.currentAddon.quiltVersion.value
                                 .takeIf { loaderSupports.isQuiltSupports },
                             quiltAPI = viewModel.currentAddon.quiltAPIVersion.value
-                                .takeIf { loaderSupports.isQuiltSupports }
+                                .takeIf { loaderSupports.isQuiltSupports },
+                            installAxiomVisuals = installAxiomVisuals
                         )
                     )
                 }
@@ -493,8 +495,10 @@ private fun ScreenHeader(
     currentAddon: CurrentAddon,
     refreshIcon: Any? = null,
     refreshErrorCheck: Any? = null,
-    onInstall: (String) -> Unit = {}
+    onInstall: (String, Boolean) -> Unit = { _, _ -> }
 ) {
+    var installAxiomVisuals by remember(gameVersion) { mutableStateOf(gameVersion == "1.21.4" || gameVersion == "1.21.11") }
+    val axiomVisualsSupported = gameVersion == "1.21.4" || gameVersion == "1.21.11"
     Column(modifier = modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Spacer(modifier = Modifier.width(8.dp))
@@ -583,7 +587,7 @@ private fun ScreenHeader(
             IconButton(
                 onClick = {
                     if (!isError) {
-                        onInstall(nameValue)
+                        onInstall(nameValue, installAxiomVisuals && axiomVisualsSupported)
                     }
                 }
             ) {
