@@ -498,8 +498,13 @@ private fun ScreenHeader(
     refreshErrorCheck: Any? = null,
     onInstall: (String, Boolean) -> Unit = { _, _ -> }
 ) {
-    var installAxiomVisuals by remember(gameVersion) { mutableStateOf(gameVersion == "1.21.4" || gameVersion == "1.21.11") }
-    val axiomVisualsSupported = gameVersion == "1.21.4" || gameVersion == "1.21.11"
+    val axiomVisualsTargetVersions = setOf(
+        "1.21.4", "1.21.5", "1.21.6", "1.21.7",
+        "1.21.8", "1.21.9", "1.21.10", "1.21.11"
+    )
+    val axiomVisualsSupported = gameVersion in axiomVisualsTargetVersions
+    // Opt-in only: a compatible, verified artifact must exist before installation.
+    var installAxiomVisuals by remember(gameVersion) { mutableStateOf(false) }
     Column(modifier = modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Spacer(modifier = Modifier.width(8.dp))
