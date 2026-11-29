@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -595,6 +596,32 @@ private fun ScreenHeader(
                     painter = painterResource(R.drawable.ic_download_2_filled),
                     contentDescription = stringResource(R.string.download_install)
                 )
+            }
+        }
+
+        if (axiomVisualsSupported) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Checkbox(
+                    checked = installAxiomVisuals,
+                    onCheckedChange = { installAxiomVisuals = it }
+                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "AXIOM VISUALS",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = Color(0xFFB58BFF)
+                    )
+                    Text(
+                        text = "Установить фирменный визуал вместе с этой версией",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         }
 
