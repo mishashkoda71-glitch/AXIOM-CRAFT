@@ -79,6 +79,7 @@ const val IMPORT_TYPE_UNKNOWN = "unknown"
 
 private const val AGREEMENT_DATA_PATH = "legal/data.json"
 private const val ACCEPTED_AGREEMENT_VERSION_KEY = "acceptedAgreementVersion"
+private const val AXIOM_NOTICE_ACCEPTED_KEY = "axiomUnofficialNoticeAccepted"
 
 @SuppressLint("CustomSplashScreen")
 @AndroidEntryPoint
@@ -127,9 +128,24 @@ class SplashActivity : BaseAppCompatActivity() {
             .showThemed()
     }
 
+    private fun showAxiomNoticeIfNeeded() {
+        if (launcherMMKV().getBoolean(AXIOM_NOTICE_ACCEPTED_KEY, false)) return
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.axiom_unofficial_notice_title)
+            .setMessage(R.string.axiom_unofficial_notice_message)
+            .setPositiveButton(R.string.generic_confirm) { dialog, _ ->
+                launcherMMKV().putBoolean(AXIOM_NOTICE_ACCEPTED_KEY, true).apply()
+                dialog.dismiss()
+            }
+            .setCancelable(false)
+            .showThemed()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
+        showAxiomNoticeIfNeeded()
 
         initUnpackItems()
 
