@@ -81,6 +81,9 @@
     <string name="generic_edit">Edit</string>
     <string name="generic_view">View</string>
     <string name="generic_plugin">Plugin</string>
+    <!-- First-run notice identifying AXIOM-CRAFT as an unofficial modified launcher -->
+    <string name="axiom_unofficial_notice_title">About AXIOM-CRAFT</string>
+    <string name="axiom_unofficial_notice_message">AXIOM-CRAFT is an unofficial modified version based on the Zalith Launcher 2 open-source project. It is not an official ZalithLauncher product and is not affiliated with the original developers. This build is maintained independently under the applicable open-source license terms.</string>
     <!-- Title of the version list page -->
     <string name="page_title_version_list">Version List</string>
     <!-- Title of the manage versions page -->
